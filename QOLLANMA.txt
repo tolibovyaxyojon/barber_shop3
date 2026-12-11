@@ -1,0 +1,82 @@
+====================================================================
+BARBERSHOP VEB TIZIMI (F:\veb3) - 3-MUSTAQIL ISH QO'LLANMASI
+====================================================================
+
+ISHGA TUSHIRISH TARTIBI (XAMPP yoki OpenServer):
+1. XAMPP (yoki OpenServer) dasturida Apache va MySQL ni yoqing.
+2. Ushbu "veb3" papkasini XAMPP ning "htdocs" papkasiga nusxalang
+   (masalan: C:\xampp\htdocs\veb3).
+3. Brauzerda quyidagi manzilni oching:
+   http://localhost/veb3/
+   (Eslatma: includes/db.php bazani va jadvallarni avtomatik yaratadi!
+   Xohlasangiz database.sql faylini phpMyAdmin orqali ham import qilishingiz mumkin.)
+
+KIRISH MA'LUMOTLARI:
+- Admin panel uchun:  Login: admin  | Parol: admin123
+- Oddiy foydalanuvchi: "Ro'yxatdan o'tish" orqali o'zi hisob ochadi va o'z login/paroli bilan kiradi.
+
+====================================================================
+11 TA BAHOLASH SHARTI QAYERDA BAJARILGAN?
+====================================================================
+
+1-shart: Formadan kelgan ma'lumotlarni qabul qilish
+  -> boglanish.php (navbat formasi POST), auth.php (kirish/ro'yxat),
+     admin.php (xizmat qo'shish/tahrirlash), ajax.php.
+
+2-shart: SQL Injection va XSS hujumlaridan zararsizlantirish
+  -> includes/db.php (PDO prepared statements: EMULATE_PREPARES => false)
+  -> includes/helpers.php (e() funksiyasi - htmlspecialchars, clean_input())
+  -> assets/app.js (escapeHtml() funksiyasi).
+
+3-shart: Formadan kelgan ma'lumotlarni validatsiyadan o'tkazish
+  -> includes/helpers.php (validate_appointment(), is_valid_phone())
+  -> auth.php (login regex, parol uzunligi, telefon tekshiruvi)
+  -> assets/app.js (klient tomonidan jonli validatsiya).
+
+4-shart: Ro'yxatdan o'tgan va login orqali kirgan foydalanuvchini
+         Sessiya va Kuki orqali boshqarish
+  -> auth.php, logout.php, includes/helpers.php
+  -> $_SESSION['user_id'], $_SESSION['role'], setcookie('barber_last_user', ...),
+     setcookie('barber_user_name', ...), 'barber_theme' kukisi.
+
+5-shart: Admin sahifasi va unga avtorizatsiya orqali kirish
+  -> admin.php (sahifa boshida is_admin() tekshiruvi; faqat 'admin' roli kiradi).
+
+6-shart: Formadan kelayotgan ma'lumotlarni bazaga qo'shish (CREATE)
+  -> boglanish.php & ajax.php (appointments jadvaliga INSERT)
+  -> admin.php (services jadvaliga yangi xizmat INSERT)
+  -> auth.php (users jadvaliga INSERT), ajax.php (reviews jadvaliga INSERT).
+
+7-shart: Bazadagi ma'lumotlarni turli so'rovlar bilan chiqarish (READ)
+  -> narxlar.php (qidiruv LIKE + narx/vaqt bo'yicha ORDER BY)
+  -> admin.php (holat, filial va qidiruv bo'yicha WHERE filtrlari + COUNT statistika)
+  -> index.php, xizmatlar.php (bazadan dinamik chiqarish).
+
+8-shart: Bazadagi ma'lumotlarni tahrirlash (UPDATE)
+  -> admin.php (navbatni modal orqali tahrirlash va xizmat narxini yangilash)
+  -> ajax.php (navbat holatini va like sonini UPDATE qilish).
+
+9-shart: Bazadagi ma'lumotlarni o'chirish (DELETE)
+  -> admin.php (navbatni va xizmatni tasdiqlash oynasi bilan DELETE qilish).
+
+10-shart: JavaScript asosidagi interaktivlik (kamida 5 ta -> bizda 8 ta!)
+  -> assets/app.js:
+     1) Yorug'/Qorong'i mavzuni almashtirish (Cookie bilan)
+     2) Tepaga qaytish (Scroll-to-top) tugmasi
+     3) Xizmatlar kategoriya filtri (xizmatlar.php)
+     4) Jonli Narx va Vaqt Kalkulyatori (narxlar.php)
+     5) Fotogalereya Lightbox (rasmni kattalashtirish - ishlar.php)
+     6) Interaktiv 1-5 yulduzcha reyting tanlash (index.php)
+     7) Parolni ko'rsatish/yashirish tugmasi (auth.php)
+     8) Admin tahrirlash modalini avtomatik to'ldirish (admin.php)
+
+11-shart: AJAX asinxron amallar (kamida 5 ta -> bizda 7 ta!)
+  -> ajax.php + assets/app.js:
+     1) check_username   - login band/bo'shligini yozish paytida tekshirish
+     2) check_slots      - tanlangan sana/filialdagi band vaqtlarni olish
+     3) book_appointment - navbatni sahifani yangilamasdan bazaga yozish
+     4) search_services  - narxlar jadvalida real vaqtda qidirish/saralash
+     5) like_service     - xizmatga Like bosish va bazada sonini oshirish
+     6) add_review       - mijoz fikrini sahifani yangilamasdan qo'shish
+     7) update_status    - admin panelda navbat holatini tezkor o'zgartirish
+====================================================================

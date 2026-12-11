@@ -1,0 +1,310 @@
+/* Umumiy va Bootstrap bilan uyg'unlashgan maxsus dizayn sozlamalari */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Navbar va Header maxsus dizayni */
+.custom-navbar {
+    background-color: rgba(18, 18, 18, 0.98) !important;
+    border-bottom: 2px solid #f39c12;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f39c12;
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.08);
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 800;
+    color: #f39c12;
+    letter-spacing: 0.5px;
+}
+
+.custom-navbar .nav-link {
+    color: #fff !important;
+    font-weight: 600;
+    padding: 8px 15px !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    margin: 0 3px;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+    background-color: #f39c12 !important;
+    color: #121212 !important;
+}
+
+.dropdown-menu-dark {
+    background-color: #1e1e1e;
+    border: 1px solid #f39c12;
+}
+
+.dropdown-menu-dark .dropdown-item:hover {
+    background-color: #f39c12;
+    color: #121212;
+}
+
+/* Bosh sahifa Hero qismi */
+.hero {
+    /* Tashqi rasm yuklanmasa, mahalliy zamonaviy.png zaxira fon sifatida ko'rinadi */
+    background-image: url('https://i.pinimg.com/736x/c6/7c/d2/c67cd2eefba9a8e9ce95385c76f28826.jpg'), url('zamonaviy.png');
+    background-color: #121212;
+    background-size: cover;
+    background-position: center;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 15px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(18,18,18,0.75) 0%, rgba(18,18,18,0.88) 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+/* Slayder (Carousel) rasmlari */
+.carousel-item img {
+    height: 460px;
+    object-fit: cover;
+    filter: brightness(0.75);
+}
+
+.carousel-caption {
+    background: rgba(18, 18, 18, 0.82);
+    border: 1px solid #f39c12;
+    border-radius: 12px;
+    padding: 20px;
+    bottom: 30px;
+}
+
+/* Bootstrap Panel & Card effektlari */
+.custom-card, .panel-box {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+.custom-card:hover, .panel-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 28px rgba(243, 156, 18, 0.28);
+    border-color: #f39c12;
+}
+
+.custom-card .card-img-top {
+    height: 290px;
+    object-fit: cover;
+}
+
+.panel-heading-custom {
+    background-color: #f39c12;
+    color: #121212;
+    font-weight: 700;
+    padding: 12px 20px;
+    font-size: 18px;
+}
+
+/* Maxsus tugmalar */
+.btn-gold {
+    background-color: #f39c12;
+    color: #121212;
+    font-weight: 700;
+    border: 2px solid #f39c12;
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background-color: transparent;
+    color: #f39c12;
+    border-color: #f39c12;
+}
+
+.btn-outline-gold {
+    background-color: transparent;
+    color: #f39c12;
+    font-weight: 600;
+    border: 2px solid #f39c12;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background-color: #f39c12;
+    color: #121212;
+}
+
+/* Galereya va Media */
+.gallery-img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.04);
+}
+
+/* Forma elementlari */
+.form-control-dark, .form-select-dark {
+    background-color: #141414 !important;
+    border: 1px solid #444 !important;
+    color: #fff !important;
+}
+
+.form-control-dark:focus, .form-select-dark:focus {
+    border-color: #f39c12 !important;
+    box-shadow: 0 0 0 0.25rem rgba(243, 156, 18, 0.25) !important;
+}
+
+.form-control-dark::placeholder {
+    color: #888 !important;
+}
+
+/* Footer */
+footer {
+    background-color: #0d0d0d;
+    border-top: 2px solid #f39c12;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+
+/* === 3-Mustaqil ish uchun qo'shimcha interaktiv stillar === */
+.hero {
+    overflow: hidden;
+    background-color: #0b0b0b;
+}
+.hero .hero-bg-carousel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.hero .hero-bg-carousel .carousel-inner,
+.hero .hero-bg-carousel .carousel-item {
+    height: 100%;
+}
+.hero .hero-bg-slide {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    filter: brightness(0.45);
+}
+.hero .carousel-control-prev,
+.hero .carousel-control-next,
+.hero .carousel-indicators {
+    z-index: 3;
+}
+
+/* Tepaga qaytish tugmasi */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+}
+.scroll-top-btn.show {
+    display: flex;
+}
+
+/* Interaktiv yulduzcha reyting */
+.star-rating {
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+.star-rating .star-btn {
+    color: #555;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+.star-rating .star-btn.active,
+.star-rating .star-btn:hover {
+    color: #f39c12;
+    transform: scale(1.15);
+}
+
+/* Galereya rasmiga bosish belgisi */
+.gallery-clickable {
+    cursor: zoom-in;
+}
+
+/* Yorug' rejim (Light Theme - 10-shart interaktiv mavzu almashtirish) */
+body.light-theme {
+    background-color: #f4f5f7 !important;
+    color: #1f2937 !important;
+}
+body.light-theme .custom-card,
+body.light-theme .panel-box {
+    background-color: #ffffff !important;
+    border-color: #d1d5db !important;
+    color: #1f2937 !important;
+}
+body.light-theme .text-light {
+    color: #1f2937 !important;
+}
+body.light-theme .hero .text-light {
+    color: #ffffff !important;
+}
+body.light-theme .list-group-item.bg-dark,
+body.light-theme .list-group-item.bg-transparent {
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+}
+body.light-theme .form-control-dark,
+body.light-theme .form-select-dark {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    border-color: #cbd5e1 !important;
+}
+body.light-theme .table-dark {
+    --bs-table-bg: #ffffff;
+    --bs-table-striped-bg: #f8fafc;
+    --bs-table-hover-bg: #fef3c7;
+    --bs-table-color: #1f2937;
+    color: #1f2937 !important;
+}
+
+/* Auth tablar (Kirish / Ro'yxatdan o'tish) */
+#authTabs .nav-link {
+    color: #fff;
+}
+#authTabs .nav-link.active {
+    background-color: #f39c12 !important;
+    color: #121212 !important;
+    font-weight: 700;
+}
