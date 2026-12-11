@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: barbershop-veb3
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_DRIVER
+        value: sqlite
